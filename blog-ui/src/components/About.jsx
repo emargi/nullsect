@@ -45,7 +45,7 @@ export default function About() {
             <IconTerminal />
             <h3>Python and tooling</h3>
             <p>
-              The language I started with at 14, and still where most of my
+              The language I started with, and still where most of my
               scripts begin. Small tools that solve one problem and stay
               readable six months later.
             </p>
@@ -79,6 +79,7 @@ export default function About() {
             <span className="tag tag-hardware">hardware</span>
             <span className="tag tag-network">network</span>
             <span className="tag tag-tools">tools</span>
+            <span className="tag tag-code">code</span>
           </div>
         </div>
 

@@ -399,6 +399,7 @@ img { max-width: 100%; display: block; }
 .tag-hardware { --tag-color: #fbbf24; }
 .tag-network  { --tag-color: #38bdf8; }
 .tag-tools    { --tag-color: #4dd4e8; }
+.tag-code     { --tag-color: #fb923c; }
 
 .card-date {
   font-family: var(--font-mono);
