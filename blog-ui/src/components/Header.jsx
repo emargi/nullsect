@@ -39,6 +39,8 @@ export default function Header() {
           </NavLink>
         </nav>
       </div>
+      {/* data-deploy: bump on each deploy to verify the new build reached the browser */}
+      <span data-deploy="2026-12-19" hidden aria-hidden="true" />
     </header>
   )
 }

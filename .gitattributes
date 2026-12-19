@@ -1,0 +1,11 @@
+# Normalize line endings: store LF in the repo, check out as-is.
+* text=auto eol=lf
+
+# Explicit binary files (never touch their bytes)
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+
+# Shell scripts must keep LF even on Windows checkouts
+*.sh text eol=lf
