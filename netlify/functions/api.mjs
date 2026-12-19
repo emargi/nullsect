@@ -9,13 +9,15 @@
 
 const TARGET = (process.env.API_PROXY_TARGET || '').replace(/\/+$/, '')
 
-// Backend URLs may include the /api prefix (e.g. https://host/api) or not
-// (e.g. https://host); normalize so the forwarded path always has it once.
-function backendUrl(path) {
-  const url = new URL(path, TARGET)
-  if (!url.pathname.startsWith('/api')) {
+// Build the backend URL from the request path. Netlify's :splat redirect
+// delivers the path WITHOUT the /api prefix (path=/tags/), but be tolerant
+// of both shapes so a redirect change can never double the prefix.
+function backendUrl(event) {
+  const url = new URL(event.path, TARGET)
+  if (!url.pathname.startsWith('/api/')) {
     url.pathname = `/api${url.pathname === '/' ? '' : url.pathname}`
   }
+  if (event.rawQueryString) url.search = `?${event.rawQueryString}`
   return url.toString()
 }
 
@@ -64,13 +66,9 @@ exports.handler = async (event) => {
     }
   }
 
-  // The redirect delivers /api/... as the function path; rebuild the full
-  // path the browser asked for.
-  const path = `/api${event.path}${event.rawQueryString ? `?${event.rawQueryString}` : ''}`
-
   let res
   try {
-    res = await fetch(backendUrl(path), {
+    res = await fetch(backendUrl(event), {
       headers: {
         Accept: 'application/json',
         'X-API-Key': process.env.BLOG_API_KEY || '',
