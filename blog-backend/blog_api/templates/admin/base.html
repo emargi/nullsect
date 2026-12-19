@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{# NULLSECT theme: append our stylesheet AFTER Django's own CSS so it wins, #}
+{# and load the body-editor JS. #}
+{% block footer %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin/css/ns-theme.css' %}">
+  <script>
+    /* Pin the theme to dark — the NULLSECT theme is dark-only. */
+    try { localStorage.setItem("theme", "dark"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", "dark");
+  </script>
+  <script src="{% static 'admin/js/ns-body-editor.js' %}" defer></script>
+{% endblock %}

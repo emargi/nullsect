@@ -1,0 +1,34 @@
+# Environment / secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local database (production uses its own path via DB_NAME)
+db.sqlite3
+db.sqlite3-journal
+
+# Collected static files
+staticfiles/
+
+# Node
+node_modules/
+dist/
+
+# Logs / OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Netlify local dev cache
+.netlify/
+.perch
+
+# Server deploy scripts — local only (contain server/domain details)
+deploy/

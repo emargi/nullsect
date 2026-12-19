@@ -1,0 +1,26 @@
+{% load i18n %}
+{# Django passes widget context (name, value, attrs) — NOT bare `name`/`id`. #}
+{# The name attribute is what makes the browser submit the field; without it #}
+{# the textarea is skipped and body_markdown always arrives empty. #}
+<div class="ns-editor" data-ns-editor>
+  <div class="ns-editor-head">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="title">~/posts — body editor</span>
+    <span class="spacer"></span>
+    <span class="ns-blockcount" data-ns-count></span>
+    <button type="button" class="ns-btn" data-ns-toggle>preview: on</button>
+    <button type="button" class="ns-btn primary" data-ns-convert title="Convert markdown to blocks now">convert</button>
+  </div>
+  <div class="ns-editor-body" data-ns-body>
+    <textarea name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %} data-ns-input>{% if widget.value %}{{ widget.value }}{% endif %}</textarea>
+    <div class="ns-preview" data-ns-preview>
+      <span class="ns-empty">// preview — type markdown on the left</span>
+    </div>
+  </div>
+  <div class="ns-hint">
+    <code>## heading</code> · <code>- item</code> list · <code>```code```</code> block ·
+    <code>&gt; quote</code> · <code>---</code> rule · plain line = paragraph.
+    The <strong>convert</strong> button just previews the JSON blocks the API will store;
+    conversion itself happens automatically on save.
+  </div>
+</div>

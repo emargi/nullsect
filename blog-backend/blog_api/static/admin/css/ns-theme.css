@@ -1,0 +1,274 @@
+/* NULLSECT admin — dark terminal theme layered on top of Django's admin.
+   Loaded after django.contrib/admin/css/base.css. */
+
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --ns-bg: #0b0b10;
+  --ns-panel: #14141c;
+  --ns-panel-2: #1a1a24;
+  --ns-border: #262633;
+  --ns-text: #e6e6ef;
+  --ns-muted: #8b8b9e;
+  --ns-accent: #22d3ee;
+  --ns-accent-2: #7c3aed;
+  --ns-green: #34d399;
+  --ns-red: #f87171;
+  --ns-radius: 10px;
+  --ns-font: "Cascadia Code", "Fira Code", ui-monospace, "SF Mono", Consolas, monospace;
+  --ns-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* override Django 5.2 dark/light variables so its sheets stop fighting us */
+  --background-body: var(--ns-bg);
+  --background-secondary: var(--ns-panel);
+  --background-selected: var(--ns-panel-2);
+  --background-primary: var(--ns-bg);
+  --background-header: var(--ns-panel);
+  --foreground: var(--ns-text);
+  --secondary-foreground: var(--ns-muted);
+  --body-foreground: var(--ns-text);
+  --link-fg: var(--ns-accent);
+  --dark-links: var(--ns-accent);
+  --button-bg: var(--ns-accent);
+  --button-fg: #04191d;
+  --hairline-color: var(--ns-border);
+  --border-color: var(--ns-border);
+  --message-success-bg: rgba(52, 211, 153, 0.12);
+  --message-error-bg: rgba(248, 113, 113, 0.12);
+  --darkened-bg: var(--ns-panel-2);
+}
+
+/* hide Django's theme toggle — we are dark-only */
+.theme-toggle { display: none !important; }
+
+/* ---- base shell ---- */
+body {
+  background: var(--ns-bg);
+  color: var(--ns-text);
+  font-family: var(--ns-ui);
+}
+
+#header {
+  background: var(--ns-panel);
+  border-bottom: 1px solid var(--ns-border);
+  color: var(--ns-text);
+}
+#header a:link, #header a:visited { color: var(--ns-accent); }
+#branding h1 { color: var(--ns-text); font-family: var(--ns-font); font-weight: 600; }
+#branding h1 a { color: var(--ns-text); }
+#user-tools { color: var(--ns-muted); }
+#user-tools a { color: var(--ns-accent); }
+
+.breadcrumbs {
+  background: var(--ns-panel);
+  border-bottom: 1px solid var(--ns-border);
+  color: var(--ns-muted);
+  padding: 10px 30px;
+}
+.breadcrumbs a { color: var(--ns-muted); }
+
+#content { background: var(--ns-bg); padding: 24px 30px 60px; }
+#content h1 { color: var(--ns-text); font-family: var(--ns-font); font-weight: 600; }
+#content-main { margin-top: 0; }
+
+/* module / app headings */
+#content .module h2, .module caption {
+  background: var(--ns-panel-2);
+  color: var(--ns-text);
+  font-family: var(--ns-font);
+  border-bottom: 1px solid var(--ns-border);
+}
+
+/* ---- tables ---- */
+#changelist table thead th {
+  background: var(--ns-panel-2);
+  color: var(--ns-muted);
+  border-bottom: 1px solid var(--ns-border);
+  font-family: var(--ns-font);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+#changelist table tbody td, #changelist table tbody th {
+  border-bottom: 1px solid var(--ns-border);
+  color: var(--ns-text);
+}
+#changelist table tbody tr:hover { background: var(--ns-panel); }
+#changelist table tbody tr:nth-child(odd) { background: transparent; }
+#changelist table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.015); }
+
+.module { background: var(--ns-panel); border: 1px solid var(--ns-border); border-radius: var(--ns-radius); overflow: hidden; }
+.module p, .module select, .module input { color: var(--ns-text); }
+
+/* changelist filter sidebar */
+#changelist-filter { background: var(--ns-panel); border: 1px solid var(--ns-border); border-radius: var(--ns-radius); }
+#changelist-filter h2, #changelist-filter h3 { background: var(--ns-panel-2); color: var(--ns-text); }
+#changelist-filter li a { color: var(--ns-muted); }
+#changelist-filter li.selected a { background: var(--ns-panel-2); color: var(--ns-accent); }
+
+/* pagination / actions */
+.paginator a:link, .paginator a:visited { color: var(--ns-accent); }
+.actions { background: var(--ns-panel-2); border-bottom: 1px solid var(--ns-border); color: var(--ns-muted); }
+.actions select, .actions input { color: var(--ns-text); background: var(--ns-panel); border: 1px solid var(--ns-border); }
+
+/* ---- forms (add/change) ---- */
+.form-row { padding: 12px 16px; border-bottom: 1px solid var(--ns-border); background: var(--ns-panel); }
+.form-row label { color: var(--ns-text); font-weight: 600; font-family: var(--ns-font); font-size: 0.85rem; }
+.form-row .helptext { color: var(--ns-muted); }
+form input[type="text"], form input[type="url"], form input[type="email"],
+form input[type="number"], form input[type="password"], form input[type="date"],
+form select, form textarea {
+  background: var(--ns-panel-2);
+  color: var(--ns-text);
+  border: 1px solid var(--ns-border);
+  border-radius: 6px;
+  font-family: var(--ns-font);
+}
+form input:focus, form select:focus, form textarea:focus {
+  border-color: var(--ns-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.15);
+}
+
+/* submit row */
+.submit-row {
+  background: var(--ns-panel);
+  border: 1px solid var(--ns-border);
+  border-radius: var(--ns-radius);
+  padding: 14px 16px;
+}
+.submit-row input[type="submit"], .submit-row input.default,
+input[type="submit"].default {
+  background: var(--ns-accent);
+  color: #04191d;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--ns-font);
+  font-weight: 700;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+.submit-row input[type="submit"]:hover { background: #67e8f9; }
+.submit-row a { color: var(--ns-muted); }
+
+/* messages */
+.messagelist li {
+  border-radius: var(--ns-radius);
+  font-family: var(--ns-font);
+}
+.messagelist li.success { background: rgba(52, 211, 153, 0.12); color: var(--ns-green); }
+.messagelist li.error { background: rgba(248, 113, 113, 0.12); color: var(--ns-red); }
+.messagelist li.info { background: rgba(34, 211, 238, 0.1); color: var(--ns-accent); }
+
+/* login page */
+body.login { background: var(--ns-bg); }
+#login-form { background: var(--ns-panel); border: 1px solid var(--ns-border); border-radius: var(--ns-radius); padding: 28px; }
+#login-form h4, #login-form .help { color: var(--ns-muted); }
+#login-form input { background: var(--ns-panel-2); border: 1px solid var(--ns-border); color: var(--ns-text); border-radius: 6px; }
+#login-form input[type="submit"] { background: var(--ns-accent); color: #04191d; border: none; font-family: var(--ns-font); font-weight: 700; }
+.login .submit-row { background: transparent; border: none; }
+
+/* dashboard */
+#content .dashboard #content { background: var(--ns-bg); }
+.dashboard .module table td a { color: var(--ns-accent); }
+.dashboard .module th { background: var(--ns-panel-2); color: var(--ns-text); }
+
+/* ---- markdown body editor ---- */
+.ns-editor { border: 1px solid var(--ns-border); border-radius: var(--ns-radius); overflow: hidden; background: var(--ns-panel); }
+.ns-editor-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px;
+  background: var(--ns-panel-2);
+  border-bottom: 1px solid var(--ns-border);
+  font-family: var(--ns-font);
+  font-size: 0.8rem;
+}
+.ns-editor-head .dots { display: flex; gap: 6px; }
+.ns-editor-head .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.ns-editor-head .dots i:nth-child(1) { background: var(--ns-red); }
+.ns-editor-head .dots i:nth-child(2) { background: #fbbf24; }
+.ns-editor-head .dots i:nth-child(3) { background: var(--ns-green); }
+.ns-editor-head .title { color: var(--ns-muted); }
+.ns-editor-head .spacer { flex: 1; }
+.ns-btn {
+  background: var(--ns-panel);
+  color: var(--ns-accent);
+  border: 1px solid var(--ns-border);
+  border-radius: 6px;
+  font-family: var(--ns-font);
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.ns-btn:hover { border-color: var(--ns-accent); }
+.ns-btn.primary { background: var(--ns-accent); color: #04191d; border-color: var(--ns-accent); font-weight: 700; }
+.ns-btn.primary:hover { background: #67e8f9; }
+
+.ns-editor-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
+.ns-editor-body.split-hidden { grid-template-columns: 1fr; }
+.ns-editor-body.split-hidden .ns-preview { display: none; }
+
+.ns-markdown {
+  width: 100%;
+  min-height: 420px;
+  border: none !important;
+  border-right: 1px solid var(--ns-border) !important;
+  border-radius: 0 !important;
+  resize: vertical;
+  background: var(--ns-bg) !important;
+  color: var(--ns-text);
+  font-family: var(--ns-font);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  padding: 16px;
+}
+.ns-markdown:focus { box-shadow: none !important; }
+
+.ns-preview {
+  padding: 16px 20px;
+  overflow-y: auto;
+  max-height: 640px;
+  background: var(--ns-bg);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+.ns-preview h2 { color: var(--ns-text); font-family: var(--ns-font); margin: 1.4em 0 0.5em; font-size: 1.1rem; border-bottom: 1px solid var(--ns-border); padding-bottom: 6px; }
+.ns-preview h2:first-child { margin-top: 0; }
+.ns-preview p { color: var(--ns-text); margin: 0.8em 0; }
+.ns-preview ul { color: var(--ns-text); padding-left: 22px; margin: 0.8em 0; }
+.ns-preview li { margin: 0.3em 0; }
+.ns-preview li::marker { color: var(--ns-accent); }
+.ns-preview blockquote {
+  border-left: 3px solid var(--ns-accent-2);
+  background: rgba(124, 58, 237, 0.08);
+  margin: 1em 0; padding: 10px 16px;
+  color: #c4b5fd; font-style: italic;
+  border-radius: 0 6px 6px 0;
+}
+.ns-preview pre {
+  background: var(--ns-panel-2);
+  border: 1px solid var(--ns-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--ns-font);
+  font-size: 0.8rem;
+  color: var(--ns-accent);
+}
+.ns-preview hr { border: none; border-top: 1px dashed var(--ns-border); margin: 1.4em 0; }
+.ns-preview code { color: var(--ns-accent); }
+.ns-preview .ns-empty { color: var(--ns-muted); font-family: var(--ns-font); font-size: 0.8rem; }
+
+.ns-hint {
+  padding: 8px 14px;
+  border-top: 1px solid var(--ns-border);
+  background: var(--ns-panel-2);
+  color: var(--ns-muted);
+  font-family: var(--ns-font);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+.ns-hint code { color: var(--ns-accent); }
+
+/* block count badge */
+.ns-blockcount { color: var(--ns-green); font-size: 0.75rem; }

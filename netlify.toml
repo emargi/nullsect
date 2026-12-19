@@ -1,0 +1,28 @@
+[build]
+  base = "blog-ui"
+  command = "npm ci && npm run build"
+  publish = "dist"
+  functions = "../netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Forward API calls to the proxy function. The function strips /api before
+# calling the backend (which serves the API under /api too, so the backend
+# URL is the origin root).
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback: unknown routes serve index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
